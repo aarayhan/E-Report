@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Kedawung E-Report</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Dashboard</h2>
+      <div class="chart-box">
+        <canvas id="occupancyChart"></canvas>
+      </div>
+      <div class="stats">
+        <p><strong>Total Kamar:</strong> <span id="totalRooms">0</span></p>
+        <p><strong>Ditempati:</strong> <span id="occupiedRooms">0</span></p>
+        <p><strong>Tersedia:</strong> <span id="availableRooms">0</span></p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <h1>Manajemen Kos</h1>
+        <div class="actions">
+          <button id="addRoomBtn">Tambah Kamar</button>
+          <button id="addTenantBtn">Tambah Penghuni</button>
+        </div>
+      </header>
+
+      <section class="data-section">
+        <h2>Data Kamar</h2>
+        <div id="roomList" class="card-container"></div>
+      </section>
+
+      <section class="data-section">
+        <h2>Data Penghuni</h2>
+        <div id="tenantList" class="card-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Tambah/Edit Kamar -->
+  <div id="roomModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="roomModalTitle">Tambah Kamar</h3>
+      <label>Nomor Kamar:</label>
+      <input type="text" id="roomNumber" placeholder="Contoh: A1" />
+      <label>Status:</label>
+      <select id="roomStatus">
+        <option value="Tersedia">Tersedia</option>
+        <option value="Ditempati">Ditempati</option>
+        <option value="Perbaikan">Perbaikan</option>
+      </select>
+      <div class="modal-actions">
+        <button id="saveRoomBtn">Simpan</button>
+        <button id="cancelRoomBtn">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah/Edit Penghuni -->
+  <div id="tenantModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="tenantModalTitle">Tambah Penghuni</h3>
+      <label>Nama:</label>
+      <input type="text" id="tenantName" placeholder="Nama lengkap" />
+      <label>NIK:</label>
+      <input type="text" id="tenantNIK" placeholder="Nomor Induk Kependudukan" />
+      <label>Tanggal Masuk:</label>
+      <input type="date" id="tenantDate" />
+      <label>Pilih Kamar:</label>
+      <select id="tenantRoomSelect"></select>
+      <div class="modal-actions">
+        <button id="saveTenantBtn">Simpan</button>
+        <button id="cancelTenantBtn">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
